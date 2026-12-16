@@ -1,0 +1,22 @@
+<section id="receiving" hidden>
+<button class="back">← Home</button><h2 tabindex="-1">Receive a file</h2>
+<div class="split">
+<div id="camera">
+<div id="view"><video id="video" muted autoplay playsinline></video><div class="target"></div></div>
+<div class="row"><button id="flip">Switch camera</button><button id="torch" hidden>Torch off</button></div>
+</div>
+<div class="panel">
+<h3 id="state" role="status">Starting camera…</h3>
+<p id="tip"></p><button id="retry" hidden>Retry camera</button>
+<div id="progress">
+<p id="incoming"></p>
+<progress id="bar" aria-label="Chunks received" max="1" value="0"></progress>
+<div class="row"><span id="counter"></span><span id="percent"></span></div>
+<canvas id="map" width="640" height="100" aria-label="Chunk map"></canvas>
+<small id="legend"></small>
+<div class="stats"><div><strong id="decoded"></strong>decoded fps</div><div><strong id="speed"></strong>per second</div><div><strong id="eta"></strong>remaining</div></div>
+</div>
+<a hidden class="primary" id="download">Download</a>
+<button id="reset">Reset</button>
+</div></div>
+</section>

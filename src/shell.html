@@ -1,0 +1,70 @@
+<!doctype html>
+<!--
+How to test
+Open this file on a laptop and choose Send. Open the same file on a phone,
+choose Receive, allow the camera and point it at the entire square. If the
+browser blocks local camera access use a secure context (HTTPS or localhost).
+Try a ~5 KB text file, then ~100 KB, then ~1 MB. Start partway through a
+loop, cover the lens briefly and compare the downloaded file to the original.
+No same-device two-window test is required. Console test: await opticTest()
+
+Tuning
+Larger chunks mean fewer frames but finer modules. Lower fps gives a slow
+camera more time to focus. Higher error correction tolerates more damage
+but makes the QR denser. Start at 200 bytes, 8 fps and L.
+Start scanning halfway through a loop. In standard mode, hide any two
+data codes per group of eight and scan both repairs. Compare the download.
+-->
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; worker-src blob:; media-src blob:; img-src data: blob:; connect-src 'none'">
+<title>OpticShare · Offline file transfer</title>
+<style>STYLE</style></head>
+<body>
+<header><button id="brand" aria-label="OpticShare home"><i data-icon="aperture"></i>OpticShare</button><span class="badge"><b></b>Offline ready</span><button id="help" aria-label="How it works"><i data-icon="help"></i></button></header>
+<main>
+<section id="home">
+<div class="art" aria-hidden="true"><div class="beam"></div><div class="tile"><svg viewBox="0 0 21 21" id="glyph"></svg></div><div class="scan"></div></div>
+<h1>Transfer files <em>offline</em></h1>
+<p>All you need is a screen and a camera.</p>
+<div class="choices">
+<button id="send"><i data-icon="up"></i><strong>Send</strong><span>Display a file as QR codes</span><i data-icon="arrow"></i></button>
+<button id="receive"><i data-icon="down"></i><strong>Receive</strong><span>Scan codes with your camera</span><i data-icon="arrow"></i></button>
+</div>
+<small><i data-icon="shield"></i>No internet, pairing or cloud storage</small>
+</section>
+<section id="sending" hidden>
+<button class="back">← Home</button><h2 tabindex="-1">Send a file</h2>
+<div id="drop"><i data-icon="up"></i><h3>Drop a file here</h3><p>Any file type · Up to 5 MiB</p><button class="primary" id="choose">Choose file</button><input hidden type="file" id="file"></div>
+<p id="sendMsg" role="alert"></p>
+<div id="studio" class="split" hidden>
+<div><div id="paper"><canvas id="qr" aria-label="Animated transfer QR"></canvas></div><div class="row"><span id="frame"></span><button id="pause">Pause</button></div></div>
+<div class="panel">
+<h3 id="filename"></h3><p id="sizes"></p><button id="change">Change file</button>
+<hr>
+<label>Speed <output id="rate">8 fps</output><input id="fps" type="range" min="2" max="15" value="8"></label>
+<small>5–8 fps works well for most cameras.</small>
+<label>Chunks per QR<select id="bundle"><option value="1">1 · Easy scan</option><option value="2">2 · Faster</option><option value="4">4 · Fastest</option></select></label>
+<small id="packing"></small>
+<label>Chunk size <output id="amount"></output><input id="chunk" type="range" min="200" max="1200" step="50" value="200"></label>
+<label>Error correction<select id="ecc"><option value="L">L · Low</option><option value="M">M · Medium</option><option value="Q">Q · High</option><option value="H">H · Highest</option></select></label>
+<label>Max white<input id="white" type="checkbox"></label>
+<label>Fountain mode<input type="checkbox" id="fountain"></label>
+<small>Standard mode repairs up to two missing chunks per group of eight. Fountain mode uses random combinations and one chunk per data code.</small>
+<form id="seek"><label>Jump to chunk ID <input id="wanted" type="number" min="1" required value="1" style="width:7em;padding:10px;font:inherit"></label><button>Show chunk and pause</button></form>
+<small id="advice"></small><p id="duration"></p>
+</div></div>
+</section>
+RECEIVER
+</main>
+<dialog id="guide"><form method="dialog"><h2>How it works</h2>
+<p>1. Open OpticShare on both devices. Choose Send and pick a file.</p>
+<p>2. Choose Receive on the other device. Allow the camera and keep the full white square in view.</p>
+<p>3. Start anywhere in the loop. Keep both screens awake until verification finishes. For a stubborn gap, enter the first missing ID on the sender, then resume with Play.</p>
+<p>When progress is steady, try 2 or 4 chunks per QR. Switch back to 1 if scans slow down. These changes preserve progress. A missed four-chunk code may need another loop.</p>
+<h3>Tuning the signal</h3>
+<p>More bytes per chunk save frames but make smaller squares. Higher error correction helps with damage but adds density. Slow down for difficult scans. Max white brightens the page surround. Adjust screen brightness on your device.</p>
+<small>Anyone with a view of the codes can copy the file. Only open files from sources you trust.</small>
+<button class="primary">Got it</button></form></dialog>
+SCRIPTS
+</body></html>

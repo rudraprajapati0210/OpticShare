@@ -1,0 +1,16 @@
+{
+  "name": "opticshare",
+  "private": true,
+  "license": "UNLICENSED",
+  "packageManager": "bun@1.4.5",
+  "scripts": {
+    "build": "bun build.ts",
+    "check": "bun run build && bun test && git diff --exit-code -- index.html"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "happy-dom": "21.0.4",
+    "jsqr": "1.4.0",
+    "qrcode-generator": "2.0.4"
+  }
+}
